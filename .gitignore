@@ -3,3 +3,8 @@
 00_assets/streetview/*.mp4
 08_render/render.log
 __pycache__/
+
+# PICCOLI SCIENZIATI: file temporanei del render
+PICCOLI_SCIENZIATI/render/*_parts/
+PICCOLI_SCIENZIATI/render/*_senza_audio.mp4
+PICCOLI_SCIENZIATI/audio/*.wav
