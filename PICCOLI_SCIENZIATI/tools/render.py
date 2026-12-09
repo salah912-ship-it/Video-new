@@ -1020,11 +1020,18 @@ def compose_main(ts, vframe):
                 part = rb.crop((cl, 0, rb.width - cr, rb.height))
                 frame.paste(part, (x + cl, y), part)
     # sottotitoli
-    for s0, s1, text in SUBS:
-        if s0 - 0.05 <= ts < s1 + 0.15:
-            im = subtitle_img(text)
-            a = window(ts, s0 - 0.05, s1 + 0.15, 0.12, 0.12)
-            paste_scaled(frame, im, W / 2, 1015, 1.0, a)
+    # una sola frase alla volta: se due frasi sono attaccate si passa all'altra senza dissolvenza
+    for i, (s0, s1, text) in enumerate(SUBS):
+        prev_end = SUBS[i - 1][1] if i else -9
+        nxt = SUBS[i + 1][0] if i + 1 < len(SUBS) else 9e9
+        a0 = s0 - 0.05
+        a1 = min(s1 + 0.15, nxt - 0.05)
+        if a0 <= ts < a1:
+            fi = 0.12 if s0 - prev_end > 0.25 else 0.0
+            fo = 0.12 if nxt - s1 > 0.25 else 0.0
+            a = window(ts, a0, a1, fi, fo) if (fi or fo) else 1.0
+            paste_scaled(frame, subtitle_img(text), W / 2, 1015, 1.0, max(a, 0.0) if fi or fo else 1.0)
+            break
     return frame
 
 
