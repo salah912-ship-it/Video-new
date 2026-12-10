@@ -10,15 +10,29 @@ Il video originale non è stato modificato: è stato scaricato da Google Drive e
 
 | File | Contenuto |
 |---|---|
-| `render/PICCOLI_SCIENZIATI_verticale.mp4` | **versione principale**: video a schermo intero 1080×1920 (verticale), grafiche direttamente sul video |
-| `render/PICCOLI_SCIENZIATI_proiettore_16x9.mp4` | la stessa puntata in 1920×1080 per proiettore/LIM: ai lati lo sfondo sfocato invece delle bande nere |
-| `render/PICCOLI_SCIENZIATI_puntata.mp4` | versione precedente, con pannelli laterali (16:9) |
+| `render/PICCOLI_SCIENZIATI_dinamico.mp4` | **versione principale**: 16:9, telecamera virtuale con zoom sul bambino, pannello destro, parole "vicino/lontano" |
+| `render/PICCOLI_SCIENZIATI_puntata.mp4` | versione con pannelli laterali fissi (16:9) |
+| `render/PICCOLI_SCIENZIATI_verticale.mp4` | versione verticale a schermo intero (1080×1920) |
+| `render/PICCOLI_SCIENZIATI_proiettore_16x9.mp4` | la versione verticale adattata al 16:9 con sfondo sfocato |
 | `sottotitoli/PICCOLI_SCIENZIATI_puntata.srt` | sottotitoli sincronizzati con il video montato (sono già impressi nel video) |
 | `sottotitoli/video_originale.srt` | gli stessi sottotitoli, con i tempi del video originale |
 | `sottotitoli/trascrizione.md` | trascrizione completa delle parole del bambino |
 | `anteprime/` | fotogrammi di controllo della versione verticale |
 
 Durata: 2 min 3 s (sigla 7 s + video originale 1 min 50 s + chiusura 6 s).
+
+### Versione dinamica (principale)
+
+- **Centro**: il video del bambino in una finestra grande (810×900) con una *telecamera virtuale*. Va in primo piano sul volto
+  quando spiega, si allarga quando lavora al tavolo e fa piccoli colpi di zoom sulle parole chiave. Il video è solo
+  inquadrato e ingrandito, non è mai ritoccato. La posizione del volto è tracciata in locale con OpenCV
+  (`tools/traccia_volto.py` → `tools/dati/volto.json`).
+- **Destra**: il pannello con strumenti e animazioni, come nella versione con pannelli.
+- **Sinistra**, senza riquadro: logo, frase del programma e parole che arrivano "da lontano" (piccole → grandi) o "da vicino"
+  (grandi → normali) quando il bambino le pronuncia.
+- **Sotto la finestra**: sottotitoli.
+
+Si rigenera con `python3 tools/render_dinamico.py ORIGINALE.mov uscita.mp4`.
 
 ### Versione a schermo intero: dove stanno le grafiche
 
