@@ -34,19 +34,34 @@ Durata: 2 min 3 s (sigla 7 s + video originale 1 min 50 s + chiusura 6 s).
 | Tempo | Sezione | Cosa succede sullo schermo |
 |---|---|---|
 | 0:00 | **SIGLA** | atomo 3D che ruota, icone scientifiche in orbita, titolo PICCOLI SCIENZIATI, *Scopriamo la scienza!*, slogan |
-| 0:07 | **PRESENTAZIONE** | *Benvenuti piccoli scienziati!*, *Oggi facciamo un esperimento!*, parole ESPERIMENTO · CHIMICO · SOLUZIONE |
+| 0:07 | **PRESENTAZIONE** | *Benvenuti piccoli scienziati!*, *Oggi facciamo un esperimento!*, parole ESPERIMENTO · SOLUZIONE |
 | 0:14 | **MATERIALI** | *Cosa ci serve?*: le schede ZUCCHERO, RISO, ACQUA e 3 BICCHIERI compaiono quando il bambino le nomina |
 | 0:34 | **ESPERIMENTO** | *Prepariamo il materiale!*, scintille su "Magia!", zucchero e riso che cadono nei bicchieri 1 e 2 |
 | 0:44 | | *Secondo voi, cosa succederà?*: la previsione |
 | 0:56 | | "Iniziamo a mescolare": compare il CUCCHIAINO e i bicchieri animati vengono mescolati |
-| 0:59 | **OSSERVAZIONE** | *Osserviamo cosa succede!*: lo zucchero si scioglie e sparisce, il riso resta intero |
+| 0:59 | **OSSERVAZIONE** | *Osserviamo cosa succede!*: lo zucchero si scioglie e non si vede più, il riso resta intero |
 | 1:21 | | risultati: ✔ lo zucchero SI È SCIOLTO → **SOLUZIONE** · ✘ il riso NON SI È SCIOLTO → **MISCUGLIO** |
 | 1:39 | **SPIEGAZIONE** | *Scopriamo perché!*: lenti d'ingrandimento sulle particelle (acqua, zucchero, riso) |
-| 1:53 | **CONCLUSIONE** | *La scienza è divertente!*, riepilogo "Oggi abbiamo imparato", coriandoli |
+| 1:53 | **CONCLUSIONE** | *La scienza è divertente!*, riepilogo "Oggi abbiamo imparato" (soluzione = miscuglio omogeneo, miscuglio eterogeneo), coriandoli |
 | 1:57 | **CHIUSURA** | *Alla prossima avventura scientifica!* |
 
-Parole scientifiche colorate nei sottotitoli: esperimento, chimico, soluzione, miscuglio, zucchero, riso, acqua, bicchiere,
+Parole scientifiche colorate nei sottotitoli: esperimento, soluzione, miscuglio, zucchero, riso, acqua, bicchiere,
 ingredienti, sciolto/sciolgono/sciogliere, mescolare.
+
+## Impaginazione
+
+- **Sinistra**: logo del programma e, da solo e in grande, il cartellino con la frase del momento oppure le parole della scienza.
+- **Centro**: il video del bambino.
+- **Destra**: strumenti e animazioni dell'esperimento.
+- I nomi delle sezioni compaiono in un nastro colorato in alto, sulla parete, all'inizio di ogni sezione.
+
+## Revisione scientifica
+
+- Sciogliere lo zucchero nell'acqua è una **trasformazione fisica**, non chimica. Il bambino dice "esperimento chimico":
+  le sue parole restano nei sottotitoli, ma la parola "chimico" non è evidenziata come termine scientifico.
+  È uno spunto di discussione per l'insegnante.
+- Lo zucchero **non sparisce**: "non si vede più, ma c'è ancora: l'acqua è dolce!".
+- La soluzione è un **miscuglio omogeneo**, il miscuglio di acqua e riso è **eterogeneo** (riepilogo finale).
 
 ## Audio
 

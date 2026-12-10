@@ -44,7 +44,7 @@ SUBS = [
 
 # Parole scientifiche evidenziate a colori nei sottotitoli
 KEYWORDS = {
-    "esperimento": "#FFD23F", "esperimenti": "#FFD23F", "chimico": "#FF8CC6",
+    "esperimento": "#FFD23F", "esperimenti": "#FFD23F",
     "soluzione": "#3DDC97", "miscuglio": "#FF9F43",
     "zucchero": "#7FD6FF", "riso": "#FFE08A", "acqua": "#5CC8FF",
     "bicchiere": "#B39DFF", "bicchieri": "#B39DFF", "ingredienti": "#FFB3D9",

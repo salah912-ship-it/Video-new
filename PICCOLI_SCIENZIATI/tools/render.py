@@ -493,19 +493,19 @@ def wrap(text, f, maxw):
 
 @functools.lru_cache(maxsize=None)
 def phrase_card(text, color):
-    w, h = 570, 250
+    w, h = 570, 360
     rd = RD(w, h)
-    rd.rrect(8, 14, w - 2, h - 2, 34, fill=(0, 0, 0, 70))
-    rd.rrect(2, 2, w - 8, h - 12, 34, fill=(255, 255, 255, 255))
-    rd.rrect(2, 2, w - 8, 30, 16, fill=hexc(color, 255))
-    rd.rrect(2, 16, w - 8, 30, 0, fill=hexc(color, 255))
-    f = font('bold', 52)
+    rd.rrect(8, 14, w - 2, h - 2, 40, fill=(0, 0, 0, 70))
+    rd.rrect(2, 2, w - 8, h - 12, 40, fill=(255, 255, 255, 255))
+    rd.rrect(2, 2, w - 8, 34, 18, fill=hexc(color, 255))
+    rd.rrect(2, 18, w - 8, 34, 0, fill=hexc(color, 255))
+    f = font('bold', 66)
     lines = wrap(text, f, w - 70)
-    size = 52 if len(lines) <= 2 else 44
+    size = 66 if len(lines) <= 3 else 56
     f = font('bold', size)
     lines = wrap(text, f, w - 70)
     lh = size * 1.12
-    y0 = 30 + (h - 42 - lh * len(lines)) / 2 + lh / 2
+    y0 = 34 + (h - 46 - lh * len(lines)) / 2 + lh / 2
     for k, ln in enumerate(lines):
         rd.text((w - 6) / 2, y0 + k * lh, ln, size, NAVY, 'bold')
     draw_star(rd, w - 40, 18, 15, (255, 255, 255, 255))
@@ -765,12 +765,9 @@ def right_panel(ts):
         sc = pop(ts, 3.16)
         if sc > 0:
             d.sprite(chip_img("ESPERIMENTO", '#F5B700', 40), cw / 2, 590, sc)
-        sc = pop(ts, 4.5)
-        if sc > 0:
-            d.sprite(chip_img("CHIMICO", '#9B5DE5', 34), cw / 2 - 130, 690, sc)
         sc = pop(ts, EV['title_exp'])
         if sc > 0:
-            d.sprite(chip_img("SOLUZIONE", '#2FC48A', 34), cw / 2 + 110, 690, sc)
+            d.sprite(chip_img("SOLUZIONE", '#2FC48A', 34), cw / 2, 690, sc)
         sc = pop(ts, 1.9)
         if sc > 0:
             d.text(cw / 2, 820, "Cosa si scioglie", 40, (255, 255, 255, int(255 * clamp(sc))), 'bold')
@@ -860,7 +857,7 @@ def right_panel(ts):
         if EV['stir'] <= ts < EV['observe'] + 4:
             d.sprite(chip_img("CUCCHIAINO", '#FF8C42', 30), cw / 2, 820, pop(ts, EV['stir']) * window(ts, EV['stir'], EV['observe'] + 4, 0.01, 0.4))
         if EV['observe'] + 6 <= ts < EV['result']:
-            d.sprite(chip_img("Lo zucchero sparisce...", (255, 255, 255, 255), 28, NAVY), cw / 2, 800, pop(ts, EV['observe'] + 6))
+            d.sprite(chip_img("Lo zucchero non si vede più...", (255, 255, 255, 255), 28, NAVY), cw / 2, 800, pop(ts, EV['observe'] + 6))
             if ts > 62:
                 d.sprite(chip_img("...il riso resta intero!", (255, 255, 255, 255), 28, NAVY), cw / 2, 860, pop(ts, 62))
         if ts >= EV['result']:
@@ -884,7 +881,7 @@ def right_panel(ts):
     if ts < EV['end']:
         header("GUARDIAMO DA VICINO", '#2FC48A', EV['why'])
         for idx, (cy, t0, hi0, hi1, label, col, note) in enumerate((
-                (300, EV['why'] + 0.3, EV['def_sol'], EV['def_mis'], "SOLUZIONE", '#2FC48A', "Si scioglie: non lo vedi più!"),
+                (300, EV['why'] + 0.3, EV['def_sol'], EV['def_mis'], "SOLUZIONE", '#2FC48A', "Non lo vedi più, ma c'è ancora: l'acqua è dolce!"),
                 (680, EV['why'] + 1.2, EV['def_mis'], EV['end'], "MISCUGLIO", '#FF8C42', "Non si scioglie: lo vedi ancora!"))):
             k = pop(ts, t0, 0.5)
             if k <= 0: continue
@@ -921,16 +918,18 @@ def right_panel(ts):
         return d.done()
 
     # --- H. conclusione
+    confetti(d, ts - EV['end'], cw, RPH)
     header("OGGI ABBIAMO IMPARATO", '#9B5DE5', EV['end'])
-    for i, (lab, col, txt, y, t0) in enumerate((("SOLUZIONE", '#2FC48A', "si scioglie", 280, EV['end'] + 0.3),
-                                                ("MISCUGLIO", '#FF8C42', "non si scioglie", 520, EV['end'] + 0.8))):
+    for i, (lab, col, txt, sub, y, t0) in enumerate((
+            ("SOLUZIONE", '#2FC48A', "si scioglie", "(miscuglio omogeneo)", 270, EV['end'] + 0.3),
+            ("MISCUGLIO", '#FF8C42', "non si scioglie", "(miscuglio eterogeneo)", 520, EV['end'] + 0.8))):
         k = pop(ts, t0, 0.5)
         if k <= 0: continue
-        d.rrect(cw / 2 - 260 * k, y - 95 * k, cw / 2 + 260 * k, y + 95 * k, 34 * k, fill=(255, 255, 255, 255))
-        d.sprite(chip_img(lab, col, 40), cw / 2, y - 35 * k, k)
-        d.text(cw / 2, y + 45 * k, "= " + txt, 40 * k, NAVY, 'bold')
-    draw_atom(d, cw / 2, 790, 85, ts, 1.0)
-    confetti(d, ts - EV['end'], cw, RPH)
+        d.rrect(cw / 2 - 260 * k, y - 105 * k, cw / 2 + 260 * k, y + 105 * k, 34 * k, fill=(255, 255, 255, 255))
+        d.sprite(chip_img(lab, col, 40), cw / 2, y - 50 * k, k)
+        d.text(cw / 2, y + 22 * k, "= " + txt, 40 * k, NAVY, 'bold')
+        d.text(cw / 2, y + 70 * k, sub, 28 * k, (110, 120, 150), 'semi')
+    draw_atom(d, cw / 2, 790, 80, ts, 1.0)
     return d.done()
 
 
@@ -967,19 +966,9 @@ def paste_scaled(frame, spr, cx, cy, sc, alpha=1.0):
 def left_panel(frame, ts):
     lx = LP[0] + 20
     bob = 3 * math.sin(ts * 2)
-    lg = logo_block()
-    frame.paste(lg, (lx, int(48 + bob)), lg)
-    cur = current_section(ts)
-    for i in range(len(SECTIONS)):
-        st = 2 if i < cur else (1 if i == cur else 0)
-        row = tracker_row(i, st)
-        if st == 1:
-            k = pop(ts, SECTIONS[i][1], 0.5)
-            paste_scaled(frame, row, lx + row.width / 2, 290 + i * 64 + row.height / 2, 0.9 + 0.1 * k)
-        else:
-            frame.paste(row, (lx, 290 + i * 64), row)
-    # cartellino
-    cy = 820
+    paste_scaled(frame, logo_block(), (LP[0] + LP[2]) / 2, 140 + bob, 0.82)
+    # cartellino grande, da solo, al centro del pannello
+    cy = 585
     if EV['soluzione'] <= ts < 94.4:
         stage = 2 if ts >= EV['miscuglio'] else 1
         card = keyword_card(stage)
