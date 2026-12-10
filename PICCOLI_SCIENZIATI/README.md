@@ -6,17 +6,27 @@
 Montaggio del video del piccolo presentatore, pensato per essere proiettato in classe.
 Il video originale non è stato modificato: è stato scaricato da Google Drive e usato solo come sorgente.
 
-## File finale
+## File finali
 
 | File | Contenuto |
 |---|---|
-| `render/PICCOLI_SCIENZIATI_puntata.mp4` | puntata completa, 1920×1080 (16:9, per proiettore/LIM), 30 fps, audio stereo |
+| `render/PICCOLI_SCIENZIATI_verticale.mp4` | **versione principale**: video a schermo intero 1080×1920 (verticale), grafiche direttamente sul video |
+| `render/PICCOLI_SCIENZIATI_proiettore_16x9.mp4` | la stessa puntata in 1920×1080 per proiettore/LIM: ai lati lo sfondo sfocato invece delle bande nere |
+| `render/PICCOLI_SCIENZIATI_puntata.mp4` | versione precedente, con pannelli laterali (16:9) |
 | `sottotitoli/PICCOLI_SCIENZIATI_puntata.srt` | sottotitoli sincronizzati con il video montato (sono già impressi nel video) |
 | `sottotitoli/video_originale.srt` | gli stessi sottotitoli, con i tempi del video originale |
 | `sottotitoli/trascrizione.md` | trascrizione completa delle parole del bambino |
-| `anteprime/` | fotogrammi di controllo delle varie sezioni |
+| `anteprime/` | fotogrammi di controllo della versione verticale |
 
 Durata: 2 min 3 s (sigla 7 s + video originale 1 min 50 s + chiusura 6 s).
+
+### Versione a schermo intero: dove stanno le grafiche
+
+Il video del bambino occupa tutto lo schermo. Le grafiche stanno solo dove non lo coprono mai:
+
+- **in alto, sulla parete** (sopra y≈480; la testa del bambino in tutto il video non sale mai sopra y≈540):
+  logo e sezione, la frase del programma, una "lavagna" di vetro smerigliato con strumenti e animazioni;
+- **in basso**, all'altezza delle gambe del tavolino: i sottotitoli.
 
 ## Il bambino protagonista
 
@@ -78,7 +88,8 @@ SIL Open Font License (vedi `fonts/`).
 ```bash
 pip install numpy pillow scipy faster-whisper     # ffmpeg sul PATH
 python3 tools/make_audio.py ORIGINALE.mov audio/                     # voce + musica + effetti
-python3 tools/render.py ORIGINALE.mov render/video_senza_audio.mp4   # immagine (4 processi in parallelo)
+python3 tools/render_verticale.py ORIGINALE.mov render/video_senza_audio.mp4   # immagine, schermo intero
+# (tools/render.py = versione precedente con pannelli laterali)
 ffmpeg -i render/video_senza_audio.mp4 -i audio/MIX_FINALE.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k \
        -shortest -movflags +faststart render/PICCOLI_SCIENZIATI_puntata.mp4
 python3 tools/make_subs.py                                           # file .srt
